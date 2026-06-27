@@ -17,6 +17,11 @@ public class GameEndController : MonoBehaviour
             return;
         }
         Instance = this;
+
+        // Panels must start hidden — they're only shown by TriggerWin/TriggerLose.
+        // Guards against a scene being saved with a panel left active.
+        if (winPanel != null) winPanel.SetActive(false);
+        if (losePanel != null) losePanel.SetActive(false);
     }
 
     public void TriggerWin()
